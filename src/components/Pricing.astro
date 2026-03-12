@@ -1,0 +1,123 @@
+---
+// src/components/Pricing.astro
+
+const pricingPlans = [
+  {
+    title: 'Standard Valet',
+    price: 'Small £60 | Large £80',
+    description: 'A thorough inside & out refresh. Perfect for regular maintenance to keep your car looking sharp.',
+    features: [
+      'Pre-wash Snow Foam',
+      '2-Bucket Safe Wash',
+      'Full Interior Vacuum',
+      'Dash & Console Detail',
+      'Windows Polished Inside & Out',
+      'Tyres Dressed'
+    ],
+    highlight: false,
+    ctaText: 'Book Standard'
+  },
+  {
+    title: 'The Deep Clean',
+    price: 'From £120',
+    description: 'Full interior and exterior transformation for heavily soiled vehicles. Restores that "Like New" feel.',
+    features: [
+      'Everything in Standard Valet',
+      'Deep Carpet & Seat Shampoo',
+      'Leather Deep Clean & Condition',
+      'Engine Bay Detail',
+      'Clay Bar Decontamination',
+      'Hand Polish & Wax Finish'
+    ],
+    highlight: true, // This makes the middle card pop out
+    badge: 'Most Popular',
+    ctaText: 'Book Deep Clean'
+  },
+  {
+    title: 'GardX Protection',
+    price: 'Quote on Request',
+    description: 'Professional-grade ceramic barrier. Locks in shine, repels water, and protects against the elements.',
+    features: [
+      'Full Paintwork Decontamination',
+      'Stage 1 / Stage 2 Paint Correction',
+      'GardX Ceramic Resin Application',
+      'Hydrophobic Glass Treatment',
+      'Interior Stain Guard Protection',
+      'Up to 8-Year Warranty (T&Cs apply)'
+    ],
+    highlight: false,
+    ctaText: 'Get GardX Quote'
+  }
+];
+---
+
+<section id="pricing" class="py-24 bg-brand-charcoal relative border-t border-white/5">
+  <div class="container mx-auto px-4 lg:px-16 xl:px-24">
+    
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <h2 class="text-brand-gold font-bold tracking-[0.2em] uppercase text-xs md:text-sm mb-3">Transparent Pricing</h2>
+      <h3 class="text-3xl md:text-5xl font-black text-white uppercase tracking-tight mb-6">Detailing <span class="text-brand-blue">Packages</span></h3>
+      <div class="h-1 w-24 bg-brand-blue mx-auto rounded-full mb-6"></div>
+      <p class="text-brand-silver text-base md:text-lg leading-relaxed">
+        No hidden fees, just premium results. Choose the package that best fits your vehicle's current condition and your desired finish.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-center mt-10">
+      {pricingPlans.map((plan) => (
+        <div class={`relative group rounded-xl p-8 transition-all duration-500 hover:-translate-y-2 flex flex-col h-full ${plan.highlight ? 'bg-[#1a1a1b] border-2 border-brand-blue shadow-2xl shadow-brand-blue/20 lg:-mt-12 lg:mb-12 lg:py-12 z-10' : 'bg-[#151515] border border-white/10 hover:border-brand-blue/50 z-0 mt-0'}`}>
+          
+          {plan.highlight && (
+            <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-brand-blue text-white uppercase tracking-widest text-[10px] font-bold px-5 py-1.5 rounded-full shadow-lg whitespace-nowrap">
+              {plan.badge}
+            </div>
+          )}
+
+          <div class="text-center mb-8">
+            <h4 class="text-2xl font-black text-white uppercase tracking-wide mb-2">{plan.title}</h4>
+            <div class="text-brand-gold font-bold text-xl mb-4">{plan.price}</div>
+            <p class="text-brand-silver text-sm leading-relaxed min-h-[60px]">
+              {plan.description}
+            </p>
+          </div>
+
+          <div class="border-t border-white/10 pt-6 mb-8 flex-grow">
+            <ul class="space-y-4">
+              {plan.features.map((feature) => (
+                <li class="flex items-start gap-3 text-sm text-brand-silver">
+                  <svg class="w-5 h-5 text-brand-blue flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>{feature}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <button 
+            onclick="document.getElementById('quote-modal').showModal()" 
+            class={`w-full cursor-pointer rounded uppercase tracking-wider text-sm font-bold py-4 transition-all mt-auto ${plan.highlight ? 'bg-brand-blue text-white hover:bg-blue-600 shadow-lg shadow-brand-blue/30' : 'bg-transparent border border-brand-blue text-brand-blue hover:bg-brand-blue hover:text-white'}`}
+          >
+            {plan.ctaText}
+          </button>
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-20 text-center bg-black/40 border border-white/10 rounded-xl p-8 flex flex-col sm:flex-row items-center justify-center gap-6 shadow-xl backdrop-blur-sm">
+      <div class="bg-brand-blue/20 p-3 rounded-full text-brand-blue">
+        <svg class="w-8 h-8 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </div>
+      <div class="text-center sm:text-left">
+        <h4 class="text-white font-bold text-lg mb-1 uppercase tracking-wide">Need a custom package?</h4>
+        <p class="text-brand-silver text-sm">
+          We can tailor our detailing services to meet your specific needs. 
+          <a href="https://wa.me/447549396860" target="_blank" rel="noopener noreferrer" class="text-brand-blue hover:text-brand-gold transition-colors ml-1 font-bold underline underline-offset-4 decoration-brand-blue/50 hover:decoration-brand-gold">Message us on WhatsApp.</a>
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>

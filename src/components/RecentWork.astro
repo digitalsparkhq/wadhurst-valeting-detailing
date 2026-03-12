@@ -1,0 +1,85 @@
+---
+// src/components/RecentWork.astro
+
+// An array to easily loop through your 6 image variants
+const works = [1, 2, 3, 4, 5, 6];
+---
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightgallery/2.7.1/css/lightgallery-bundle.min.css" />
+
+<section id="portfolio" class="py-24 bg-brand-charcoal relative border-t border-white/5">
+  <div class="container mx-auto px-4 lg:px-16 xl:px-24 relative z-10">
+    
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <h2 class="text-brand-gold font-bold tracking-[0.2em] uppercase text-xs md:text-sm mb-3">Our Portfolio</h2>
+      <h3 class="text-3xl md:text-5xl font-black text-white uppercase tracking-tight mb-6">Stunning <span class="text-brand-blue">Transformations</span></h3>
+      <div class="h-1 w-24 bg-brand-blue mx-auto rounded-full mb-6"></div>
+      <p class="text-brand-silver text-base md:text-lg leading-relaxed">
+        Swipe through some of our recent projects across East Sussex and Kent. Click any image to view the full before-and-after details.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+      {works.map((item) => (
+        <div class="work-gallery group relative rounded-2xl overflow-hidden shadow-xl border border-white/10 hover:border-brand-blue/50 transition-all duration-300 transform hover:-translate-y-1 cursor-pointer bg-[#111111]">
+          
+          <a href={`/images/work-after${item}.jpg`} class="block relative h-64 sm:h-72 w-full" data-sub-html="<h4>After Detailing</h4><p>The final showroom finish.</p>">
+            
+            <div class="absolute inset-0 w-full h-full">
+              <img src={`/images/work-after${item}.jpg`} alt="Car After Detailing" class="w-full h-full object-cover" loading="lazy" />
+              <span class="absolute top-3 right-3 bg-brand-blue/90 backdrop-blur-sm text-white text-[10px] px-3 py-1.5 rounded uppercase tracking-widest font-bold shadow-lg">After</span>
+            </div>
+
+            <div class="absolute inset-y-0 left-0 w-1/2 overflow-hidden border-r-2 border-brand-blue shadow-[5px_0_15px_rgba(0,0,0,0.5)]">
+              <img src={`/images/work-before${item}.jpg`} alt="Car Before Detailing" class="absolute inset-y-0 left-0 w-[200%] max-w-none h-full object-cover object-left" loading="lazy" />
+              <span class="absolute top-3 left-3 bg-black/80 backdrop-blur-sm text-brand-silver text-[10px] px-3 py-1.5 rounded uppercase tracking-widest font-bold shadow-lg">Before</span>
+            </div>
+
+            <div class="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-all duration-300 flex items-center justify-center opacity-0 group-hover:opacity-100 z-20">
+              <div class="bg-brand-blue text-white p-4 rounded-full transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300 shadow-xl shadow-brand-blue/40">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
+                </svg>
+              </div>
+            </div>
+          </a>
+
+          <a href={`/images/work-before${item}.jpg`} class="hidden" data-sub-html="<h4>Before Detailing</h4><p>The starting condition.</p>">
+            <img src={`/images/work-before${item}.jpg`} alt="Before" />
+          </a>
+          
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-20 text-center">
+      <h3 class="text-2xl md:text-3xl font-black text-white uppercase tracking-tight mb-6">Ready for your transformation?</h3>
+      <button onclick="document.getElementById('quote-modal').showModal()" class="cursor-pointer bg-brand-blue text-white px-10 py-5 rounded font-bold text-center uppercase tracking-wider hover:bg-blue-600 hover:scale-105 transition-all shadow-lg shadow-brand-blue/30">
+        Book Your Valet Today
+      </button>
+    </div>
+
+  </div>
+</section>
+
+<script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/lightgallery/2.7.1/lightgallery.min.js"></script>
+<script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/lightgallery/2.7.1/plugins/zoom/lg-zoom.min.js"></script>
+
+<script is:inline>
+  // Initialize LightGallery on all our portfolio items
+  document.addEventListener('DOMContentLoaded', () => {
+    const galleries = document.querySelectorAll('.work-gallery');
+    galleries.forEach(gallery => {
+      lightGallery(gallery, {
+        plugins: [lgZoom],
+        speed: 400,
+        download: false,
+        mobileSettings: {
+            controls: true,
+            showCloseIcon: true,
+            download: false,
+        }
+      });
+    });
+  });
+</script>

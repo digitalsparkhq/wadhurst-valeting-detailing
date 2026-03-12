@@ -1,0 +1,172 @@
+---
+// src/components/Hero.astro
+
+const slides = [
+  {
+    image: '/images/hero1.jpg',
+    eyebrow: 'Serving East Sussex & Kent',
+    headline: 'Bring Back That',
+    highlight: 'Showroom Shine',
+    subhead: 'Premium mobile car valeting and GardX protection delivered directly to your driveway.',
+    ctaText: 'Book Your Valet'
+  },
+  {
+    image: 'https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&q=80&w=2000',
+    eyebrow: 'Mobile Detailing',
+    headline: 'The Deep Clean',
+    highlight: 'Transformation',
+    subhead: 'Restoring that "Like New" feel inside and out, without you ever having to leave home.',
+    ctaText: 'Book Your Detailing'
+  },
+  {
+    image: 'https://images.unsplash.com/photo-1552930294-6b595f4c2974?auto=format&fit=crop&q=80&w=2000',
+    eyebrow: 'Official GardX Installer',
+    headline: 'Advanced GardX',
+    highlight: 'Protection',
+    subhead: 'Lock in the ultimate gloss, repel water, and protect your paintwork for years to come.',
+    ctaText: 'Book GardX Protection'
+  }
+];
+
+// Data for the floating boxes at the bottom
+const floatingFeatures = [
+  { icon: 'M13 10V3L4 14h7v7l9-11h-7z', title: 'Mobile Service', desc: 'We come to your home or workplace.' },
+  { icon: 'M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z', title: 'Fully Insured', desc: 'Complete peace of mind.' },
+  { icon: 'M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z', title: '5-Star Rated', desc: 'Trusted by locals.' },
+  { icon: 'M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z', title: 'Premium Products', desc: 'Only the best for your car.' }
+];
+---
+
+<section class="relative h-[70vh] md:h-screen min-h-[500px] md:min-h-[800px] w-full bg-brand-charcoal flex items-center justify-center pt-20 md:pt-0">  
+  <div id="slider-container" class="absolute inset-0 w-full h-full z-0 overflow-hidden">
+    {slides.map((slide, index) => (
+      <div 
+        class={`hero-slide absolute inset-0 w-full h-full flex flex-col justify-center overflow-hidden`}
+        style={`transform: translateX(${index === 0 ? '0' : '100%'});`}
+        data-index={index}
+      >
+        <div 
+            class="hero-bg absolute inset-0 w-full h-full bg-cover bg-center bg-no-repeat transition-transform duration-[6000ms] ease-linear scale-100"
+            style={`background-image: url('${slide.image}');`}
+        ></div>
+
+        <div class="absolute inset-0 bg-gradient-to-r from-brand-charcoal/85 via-brand-charcoal/50 to-transparent z-0"></div>
+        <div class="absolute inset-0 bg-black/10 z-0"></div>
+
+        <div class="container mx-auto px-4 lg:px-16 xl:px-24 relative z-10 w-full pt-40 md:pt-32 pb-20 md:pb-32">
+  <div class="max-w-xl">
+            <span class="hero-anim opacity-0 -translate-x-16 text-brand-gold font-bold tracking-[0.2em] uppercase text-[10px] md:text-sm block mb-4 transition-all duration-700 ease-out delay-100">
+      {slide.eyebrow}
+    </span>
+            <h1 class="hero-anim opacity-0 -translate-x-16 text-3xl md:text-5xl lg:text-6xl font-black mb-4 md:mb-6 leading-[1.1] text-white uppercase tracking-tight transition-all duration-700 ease-out delay-300">
+      {slide.headline} <br/> <span class="text-brand-blue">{slide.highlight}</span>.
+    </h1>
+            <p class="hero-anim opacity-0 -translate-x-16 text-sm md:text-lg text-brand-silver mb-8 leading-relaxed max-w-lg transition-all duration-700 ease-out delay-500">
+              {slide.subhead}
+            </p>
+            <div class="hero-anim opacity-0 -translate-x-16 flex flex-col sm:flex-row gap-4 transition-all duration-700 ease-out delay-700">
+              <a href="https://wa.me/447549396860" class="cursor-pointer bg-brand-blue text-white px-8 py-4 rounded font-bold text-center uppercase tracking-wider text-xs md:text-sm hover:bg-blue-600 hover:scale-105 transition-all shadow-lg shadow-brand-blue/30 inline-block w-fit">
+                {slide.ctaText}
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <div class="hidden md:block absolute bottom-0 left-0 w-full translate-y-1/2 z-20">
+    <div class="container mx-auto px-4 lg:px-16 xl:px-24">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+        
+        {floatingFeatures.map((feature) => (
+          <div class="group relative bg-brand-charcoal/95 backdrop-blur-md border-t-2 border-brand-blue p-6 shadow-2xl shadow-black/50 transform -skew-y-3 hover:skew-y-3 transition-transform duration-500 ease-out">
+            <div class="transform skew-y-3 group-hover:-skew-y-3 transition-transform duration-500 ease-out flex flex-col items-center text-center">
+              <div class="w-10 h-10 rounded-full bg-brand-blue/20 flex items-center justify-center mb-3 text-brand-blue group-hover:scale-110 transition-transform duration-300">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={feature.icon} />
+                </svg>
+              </div>
+              <h3 class="text-white font-bold text-base mb-1 uppercase tracking-wide">{feature.title}</h3>
+              <p class="text-brand-silver text-xs leading-relaxed">{feature.desc}</p>
+            </div>
+          </div>
+        ))}
+
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const slides = document.querySelectorAll('.hero-slide') as NodeListOf<HTMLElement>;
+    if (slides.length === 0) return;
+
+    let current = 0;
+    let isAnimating = false;
+
+    // Initialize first slide
+    animateText(slides[0], true);
+    triggerMotion(slides[0], true);
+
+    function animateText(slide: HTMLElement, show: boolean) {
+      const texts = slide.querySelectorAll('.hero-anim');
+      texts.forEach(el => {
+        if (show) {
+          el.classList.remove('opacity-0', '-translate-x-16');
+          el.classList.add('opacity-100', 'translate-x-0');
+        } else {
+          el.classList.add('opacity-0', '-translate-x-16');
+          el.classList.remove('opacity-100', 'translate-x-0');
+        }
+      });
+    }
+
+    function triggerMotion(slide: HTMLElement, active: boolean) {
+        const bg = slide.querySelector('.hero-bg') as HTMLElement;
+        if (bg) {
+            if (active) {
+                bg.classList.remove('scale-100');
+                bg.classList.add('scale-110');
+            } else {
+                bg.classList.remove('scale-110');
+                bg.classList.add('scale-100');
+            }
+        }
+    }
+
+    function nextSlide() {
+      if (isAnimating) return;
+      isAnimating = true;
+
+      let prev = current;
+      current = (current + 1) % slides.length;
+
+      slides[current].style.transition = 'none';
+      slides[current].style.transform = 'translateX(100%)';
+      slides[current].style.zIndex = '10';
+      slides[prev].style.zIndex = '5';
+
+      void slides[current].offsetWidth;
+
+      slides[current].style.transition = 'transform 1s ease-in-out';
+      slides[prev].style.transition = 'transform 1s ease-in-out';
+      slides[current].style.transform = 'translateX(0)';
+      slides[prev].style.transform = 'translateX(-100%)';
+
+      animateText(slides[prev], false);
+      setTimeout(() => animateText(slides[current], true), 400);
+
+      triggerMotion(slides[prev], false);
+      triggerMotion(slides[current], true);
+
+      setTimeout(() => {
+        isAnimating = false;
+      }, 1000);
+    }
+
+    setInterval(nextSlide, 6000);
+  });
+</script>

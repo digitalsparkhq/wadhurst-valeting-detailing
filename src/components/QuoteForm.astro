@@ -1,0 +1,112 @@
+---
+// src/components/QuoteForm.astro
+---
+
+<dialog id="quote-modal" class="fixed inset-0 m-auto rounded-xl bg-brand-charcoal text-white p-0 border border-brand-blue/30 w-full max-w-lg shadow-2xl backdrop:bg-black/80 backdrop:backdrop-blur-sm z-[100]">
+  <div class="p-8">
+    
+    <div class="flex justify-between items-start mb-6 border-b border-white/10 pb-4">
+      <div>
+        <h3 class="text-2xl font-bold text-brand-silver">Get a Fast Quote</h3>
+        <p class="text-sm text-brand-gold mt-1">We typically reply within 1 hour</p>
+      </div>
+      <button onclick="this.closest('dialog').close()" class="cursor-pointer text-white/50 hover:text-white text-3xl leading-none transition-colors">&times;</button>
+    </div>
+    
+    <form id="quote-modal-form" class="space-y-5">
+      
+      <div>
+        <label for="qm-name" class="block text-xs uppercase tracking-wider text-brand-silver mb-2">Full Name</label>
+        <input type="text" id="qm-name" class="w-full bg-black/50 border border-white/10 rounded-lg p-3 text-white focus:border-brand-blue focus:ring-1 focus:ring-brand-blue outline-none transition-all" required />
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div>
+            <label for="qm-phone" class="block text-xs uppercase tracking-wider text-brand-silver mb-2">Mobile Number</label>
+            <input type="tel" id="qm-phone" class="w-full bg-black/50 border border-white/10 rounded-lg p-3 text-white focus:border-brand-blue focus:ring-1 focus:ring-brand-blue outline-none transition-all" required />
+          </div>
+          <div>
+            <label for="qm-car" class="block text-xs uppercase tracking-wider text-brand-silver mb-2">Car Make/Model</label>
+            <input type="text" id="qm-car" class="w-full bg-black/50 border border-white/10 rounded-lg p-3 text-white focus:border-brand-blue focus:ring-1 focus:ring-brand-blue outline-none transition-all" placeholder="e.g. BMW 3 Series" required />
+          </div>
+      </div>
+      
+      <div>
+        <label for="qm-service" class="block text-xs uppercase tracking-wider text-brand-silver mb-2">Service Required</label>
+        <select id="qm-service" class="w-full bg-black/50 border border-white/10 rounded-lg p-3 text-white focus:border-brand-blue focus:ring-1 focus:ring-brand-blue outline-none appearance-none transition-all">
+          <option value="Standard Valet">Standard Valet (£60-£80)</option>
+          <option value="The Deep Clean">The Deep Clean (From £120)</option>
+          <option value="GardX Paint Protection">GardX Paint Protection</option>
+          <option value="Custom / Unsure">Other / Not Sure</option>
+        </select>
+      </div>
+      
+      <div>
+        <label for="qm-timescale" class="block text-xs uppercase tracking-wider text-brand-silver mb-2">Preferred Timescale</label>
+        <select id="qm-timescale" class="w-full bg-black/50 border border-white/10 rounded-lg p-3 text-white focus:border-brand-blue focus:ring-1 focus:ring-brand-blue outline-none appearance-none transition-all">
+          <option value="As soon as possible">As soon as possible</option>
+          <option value="Within 1 week">Within 1 week</option>
+          <option value="Within 2 weeks">Within 2 weeks</option>
+          <option value="Flexible">I am flexible</option>
+        </select>
+      </div>
+      
+      <button type="submit" class="cursor-pointer w-full bg-brand-blue py-4 rounded-lg font-bold text-white hover:bg-blue-600 transition-colors shadow-lg shadow-brand-blue/20 mt-4 flex items-center justify-center gap-2">
+        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        Send Request via WhatsApp
+      </button>
+    </form>
+
+  </div>
+</dialog>
+
+<style>
+  /* Optional: Smooth fade-in for the dialog */
+  dialog[open] {
+    animation: fadeIn 0.2s ease-out;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+  }
+</style>
+
+<script>
+  // WhatsApp Form Redirection Script for Modal
+  document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('quote-modal-form') as HTMLFormElement;
+    
+    if (form) {
+      form.addEventListener('submit', (e) => {
+        // Prevent default HTML form submission
+        e.preventDefault();
+        
+        // Grab values from the inputs
+        const name = (document.getElementById('qm-name') as HTMLInputElement).value;
+        const phone = (document.getElementById('qm-phone') as HTMLInputElement).value;
+        const car = (document.getElementById('qm-car') as HTMLInputElement).value;
+        const service = (document.getElementById('qm-service') as HTMLSelectElement).value;
+        const timescale = (document.getElementById('qm-timescale') as HTMLSelectElement).value;
+        
+        // Format the WhatsApp message
+        const message = `*New Detailing Enquiry*%0A%0A*Name:* ${name}%0A*Mobile:* ${phone}%0A*Car Make/Model:* ${car}%0A*Service:* ${service}%0A*Timescale:* ${timescale}`;
+        
+        // Target Phone Number
+        const phoneNumber = '447549396860';
+        
+        // Construct official WhatsApp API URL
+        const whatsappUrl = `https://wa.me/${phoneNumber}?text=${message}`;
+        
+        // Open WhatsApp in a new tab
+        window.open(whatsappUrl, '_blank');
+        
+        // Reset the form and close the modal
+        form.reset();
+        const modal = document.getElementById('quote-modal') as HTMLDialogElement;
+        if (modal) {
+            modal.close();
+        }
+      });
+    }
+  });
+</script>
